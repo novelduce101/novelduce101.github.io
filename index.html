@@ -191,8 +191,11 @@ body.is-admin .admin-only-block { display: flex !important; }
 
 /* Nav Tabs */
 .nav-tabs {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 6px; margin: 12px auto 14px; padding: 5px; border-radius: 999px;
+}
+@media (max-width: 370px) {
+  .nav-tab { font-size: 12.5px; }
 }
 .nav-tab {
   min-height: 42px; border: 1px solid transparent; border-radius: 999px;
@@ -1194,6 +1197,111 @@ body.is-admin .dock .dock-inner { pointer-events: auto; }
 .notice-form textarea { min-height: 54px; resize: vertical; }
 .loading-box { grid-column: 1 / -1; }
 button:disabled { opacity: 0.55; cursor: default; }
+
+/* ===================================================
+   BOOKS VIEW (책별) — archive preview addition
+   =================================================== */
+.books-summary {
+  display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap;
+  gap: 3px 8px; margin: 0 0 10px; padding: 8px 10px 9px; border-radius: 14px;
+  font-size: 11.5px; color: rgba(255, 248, 240, 0.92); font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.books-summary .bs-item { white-space: nowrap; }
+.books-summary .bs-label { font-size: 11px; color: rgba(255, 248, 240, 0.8); margin-right: 1px; }
+.books-summary b { font-weight: 400; font-size: 15px; color: #FFE9CA; letter-spacing: 0.01em; }
+.books-summary .bs-sep { width: 1px; height: 11px; background: rgba(255, 255, 255, 0.36); align-self: center; }
+
+.books-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) {
+  .books-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}
+
+.book-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  width: 100%; min-width: 0; padding: 12px 10px 12px; text-align: left;
+  font-family: inherit; cursor: pointer;
+  border-radius: 16px; background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.56); color: var(--ink);
+  box-shadow: 0 10px 24px rgba(28, 18, 36, 0.16);
+  backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%);
+  transition: transform 0.12s ease, box-shadow 0.16s ease;
+}
+.book-card:hover { box-shadow: 0 14px 30px rgba(28, 18, 36, 0.24); }
+.book-card:active { transform: scale(0.98); }
+.book-card:focus-visible { outline: 2px solid rgba(255, 234, 206, 0.95); outline-offset: 2px; }
+
+.book-rank {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 2px 7px; border-radius: 999px; font-size: 10px; line-height: 1.35; white-space: nowrap;
+  background: rgba(252, 248, 245, 0.94); color: var(--accent-warm);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(28, 18, 36, 0.2); font-variant-numeric: tabular-nums;
+}
+.book-rank.first { background: rgba(250, 232, 194, 0.97); color: #7E5410; }
+
+.book-card-cover { display: flex; justify-content: center; }
+.book-cover.book-cover-lg {
+  flex: none; width: 96px; max-width: 100%; height: auto; aspect-ratio: 2 / 3;
+  border-radius: 5px 9px 9px 5px; padding: 9px 7px; justify-content: center;
+  box-shadow: inset 2px 0 4px rgba(255, 255, 255, 0.22), 4px 7px 16px rgba(30, 20, 40, 0.32);
+}
+.book-cover.book-cover-lg .cover-title { font-size: 12px; line-height: 1.28; text-align: center; }
+@media (min-width: 720px) { .book-cover.book-cover-lg { width: 112px; } }
+
+.book-title {
+  margin-top: 2px; font-size: 12px; line-height: 1.34; color: var(--ink);
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.68em;
+}
+.book-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; font-size: 10.5px; color: var(--ink-dim); }
+.book-genre-tag {
+  display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; line-height: 1.55;
+  background: var(--accent-soft); color: var(--accent-warm); white-space: nowrap;
+}
+.book-genre-tag.web { background: rgba(50, 76, 74, 0.16); color: #2F5E5A; }
+.book-genre-tag.both { background: rgba(124, 92, 72, 0.16); color: #6E4A30; }
+.book-people { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.book-foot { display: flex; align-items: baseline; justify-content: center; gap: 2px; margin-top: -1px; }
+.book-votes { font-size: 16px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 책별 인물 모달 */
+.book-modal { max-width: 460px; }
+.bm-head { flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; gap: 12px; }
+.bm-cover { flex: 0 0 52px; }
+.bm-head-main { flex: 1 1 auto; min-width: 0; }
+.bm-kicker { font-size: 10.5px; letter-spacing: 0.02em; color: var(--accent-warm); }
+.bm-title { margin: 2px 0 0; font-size: 17px; line-height: 1.3; font-weight: 400; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.bm-meta { margin-top: 5px; font-size: 11.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.bm-meta b { font-weight: 700; color: var(--ink); }
+.bm-list { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bm-row { padding: 10px 12px 11px; border-radius: 14px; background: #FFFFFF; border: 1px solid #EADFD8; }
+.bm-row-top { display: flex; align-items: baseline; gap: 7px; }
+.bm-ranknum {
+  flex: 0 0 auto; min-width: 21px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-warm); font-size: 10.5px; line-height: 20px;
+  text-align: center; font-variant-numeric: tabular-nums; align-self: center;
+}
+.bm-ranknum.first { background: rgba(194, 140, 50, 0.2); color: #8A5E14; }
+.bm-name { flex: 1 1 auto; min-width: 0; font-size: 14.5px; line-height: 1.25; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.bm-name.long { font-size: 12.5px; line-height: 1.2; letter-spacing: -0.02em; }
+.bm-name.xlong { font-size: 11px; line-height: 1.18; letter-spacing: -0.03em; }
+.bm-votes { flex: 0 0 auto; font-size: 13.5px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bm-votes small { font-size: 10px; color: var(--ink-muted); margin-left: 1px; }
+.bm-bar { position: relative; height: 5px; border-radius: 999px; margin-top: 7px; background: rgba(117, 86, 150, 0.12); overflow: hidden; }
+.bm-bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, rgba(160, 126, 198, 0.92), rgba(117, 86, 150, 0.92)); }
+.bm-bar > span.first { background: linear-gradient(90deg, rgba(230, 184, 116, 0.95), rgba(194, 140, 50, 0.95)); }
+.bm-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.bm-pct { font-size: 10.5px; color: var(--accent-warm); font-variant-numeric: tabular-nums; }
+.bm-note { font-size: 10px; color: var(--ink-muted); margin-top: 3px; letter-spacing: -0.01em; }
+.bm-quote {
+  margin: 7px 0 0; padding: 7px 9px; border-radius: 10px;
+  background: rgba(255, 252, 250, 0.9); border: 1px solid rgba(220, 207, 201, 0.7);
+  font-size: 11.5px; line-height: 1.5; color: #2C2232; white-space: pre-line; word-break: keep-all;
+}
+.bm-quote.empty { color: var(--ink-muted); font-size: 10.5px; }
+.bm-foot-note { margin: 12px 2px 0; font-size: 10px; color: var(--ink-muted); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -1228,6 +1336,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   <nav class="nav-tabs glass" aria-label="화면 전환">
     <button type="button" class="nav-tab active" data-tab="vote">투표</button>
     <button type="button" class="nav-tab" data-tab="rank">순위</button>
+    <button type="button" class="nav-tab" data-tab="books">책별</button>
     <button type="button" class="nav-tab" data-tab="board">게시판</button>
   </nav>
 
@@ -1245,6 +1354,24 @@ button:disabled { opacity: 0.55; cursor: default; }
       <input id="search-input" class="search-input" type="search" placeholder="불러오는 중…">
     </div>
     <div id="candidate-grid" class="grid"><div class="empty-box loading-box">불러오는 중…</div></div>
+  </section>
+
+  <!-- BOOKS VIEW: 책 제목별로 후보 묶음 (합산 득표순) -->
+  <section id="view-books" class="view" aria-label="책별 화면">
+    <div class="rank-head">
+      <h2 id="books-head-title">책별 순위</h2>
+      <span id="books-head-note" class="rank-total">합산 득표순</span>
+    </div>
+    <div class="genre-tabs" id="books-genre-tabs" role="tablist" aria-label="책별 부문 필터">
+      <button type="button" class="genre-tab active" data-genre="all">전체</button>
+      <button type="button" class="genre-tab" data-genre="lit">문학</button>
+      <button type="button" class="genre-tab" data-genre="web">웹소설</button>
+    </div>
+    <div id="books-summary" class="books-summary glass" aria-live="polite"></div>
+    <div class="search-wrap">
+      <input id="books-search-input" class="search-input" type="search" placeholder="책 제목이나 인물 이름으로 찾기">
+    </div>
+    <div id="books-grid" class="books-grid"><div class="empty-box loading-box">불러오는 중…</div></div>
   </section>
 
   <!-- RANK VIEW: 1·2·3위 FIRST with silhouettes & speech bubbles, 4th+ scroll below! -->
@@ -1340,6 +1467,24 @@ button:disabled { opacity: 0.55; cursor: default; }
 
   <footer class="credit">글꼴 출처: ZEN SERIF (젠세리프)</footer>
 </main>
+
+<div id="book-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+  <div class="modal book-modal">
+    <div class="modal-head">
+      <div class="bm-head">
+        <div id="book-modal-cover" class="bm-cover"></div>
+        <div class="bm-head-main">
+          <div id="book-modal-kicker" class="bm-kicker">책별 인물</div>
+          <h3 id="book-modal-title" class="bm-title">『』</h3>
+          <div id="book-modal-meta" class="bm-meta"></div>
+        </div>
+      </div>
+      <button id="close-book-modal" type="button" class="modal-close" aria-label="닫기">×</button>
+    </div>
+    <ol id="book-modal-list" class="bm-list"></ol>
+    <p class="bm-foot-note">* 작중 성별 미상 표기는 순위 탭과 같은 기준을 따릅니다.</p>
+  </div>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1655,6 +1800,7 @@ button:disabled { opacity: 0.55; cursor: default; }
     if (nc !== sigCand) { renderVoteGrid(); }
     updateCountsOnly();
     if (activeView === 'rank') renderRanking();
+    if (activeView === 'books') renderBooks();
     if (activeView === 'board') {
       if (recSignature(STATE.recommendations) !== sigRec) renderRecBoard();
       if (chatSignature(STATE.chat) !== sigChat) renderChat({ preserveScroll: true });
@@ -2073,6 +2219,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   const voteView = document.getElementById('view-vote');
   const rankView = document.getElementById('view-rank');
   const boardView = document.getElementById('view-board');
+  const booksView = document.getElementById('view-books');
   const navTabBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
   const subTabBtns = Array.prototype.slice.call(document.querySelectorAll('.sub-tab'));
   const subRecPanel = document.getElementById('sub-rec');
@@ -2152,6 +2299,22 @@ button:disabled { opacity: 0.55; cursor: default; }
   const rankHeadTitleEl = document.getElementById('rank-head-title');
   const voteGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#vote-genre-tabs .genre-tab'));
   const rankGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#rank-genre-tabs .genre-tab'));
+
+  // 책별 탭
+  let activeBooksGenre = 'all', booksQuery = '';
+  const booksGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#books-genre-tabs .genre-tab'));
+  const booksHeadTitleEl = document.getElementById('books-head-title');
+  const booksHeadNoteEl = document.getElementById('books-head-note');
+  const booksSummaryEl = document.getElementById('books-summary');
+  const booksSearchInput = document.getElementById('books-search-input');
+  const booksGridEl = document.getElementById('books-grid');
+  const bookModal = document.getElementById('book-modal');
+  const bookModalCover = document.getElementById('book-modal-cover');
+  const bookModalKicker = document.getElementById('book-modal-kicker');
+  const bookModalTitle = document.getElementById('book-modal-title');
+  const bookModalMeta = document.getElementById('book-modal-meta');
+  const bookModalList = document.getElementById('book-modal-list');
+  const closeBookModalBtn = document.getElementById('close-book-modal');
   let confirmReset = false, pendingDeleteId = null, editingId = null, pendingCoverData = '', searchQuery = '';
   let cardRefs = {}, toastTimer = null;
 
@@ -2344,6 +2507,197 @@ button:disabled { opacity: 0.55; cursor: default; }
     });
     if (activeView === 'rank') renderRanking();
   }
+
+  // ---------------------------------------------------------------------------
+  // BOOKS VIEW (책별) — 책 제목 기준 묶음 · 합산 득표순
+  // ---------------------------------------------------------------------------
+  function bookGenreInfo(list) {
+    // [기존 부문 분류 그대로] filterByGenre(WEB_NOVEL_BOOKS · BOTH_GENRE_BOOKS) 재사용
+    const hasLit = filterByGenre(list, 'lit').length > 0;
+    const hasWeb = filterByGenre(list, 'web').length > 0;
+    return { lit: hasLit, web: hasWeb, both: hasLit && hasWeb };
+  }
+  function bookGenreLabel(info) {
+    return info.both ? '문학·웹소설' : (info.web ? '웹소설' : '문학');
+  }
+  function bookGenreClass(info) {
+    return info.both ? ' both' : (info.web ? ' web' : ' lit');
+  }
+  // 책별 탭 전용 규칙
+  // 1) 띄어쓰기만 다른 같은 책 제목('해리 포터'/'해리포터' 등)은 공백을 지운 키로 한 권으로 묶는다.
+  //    표시 제목·표지는 그 묶음에서 가장 득표가 많은 표기 변형을 대표로 쓴다.
+  // 2) BOOKS_HIDDEN_KEYS의 책은 '책별' 탭 목록에서만 뺀다. (투표·순위·게시판과 원본 데이터는 그대로)
+  const BOOKS_HIDDEN_KEYS = { '변경백서자는황제였다': true };
+  function bookGroupKey(book) {
+    return String(book || '').replace(/\s+/g, '').toLowerCase();
+  }
+  function buildBookGroups() {
+    const map = {}, groups = [];
+    (STATE ? STATE.candidates : []).forEach(function (c) {
+      const key = bookGroupKey(c.book);
+      if (!key || BOOKS_HIDDEN_KEYS[key]) return;   // 책별 탭에서만 제외
+      let g = map[key];
+      if (!g) {
+        g = map[key] = { key: key, book: c.book, list: [], cover: '', colorIdx: c.colorIdx || 0, total: 0, idx: groups.length, variants: {} };
+        groups.push(g);
+      }
+      g.list.push(c);
+      const v = c.votes || 0;
+      g.total += v;
+      // 같은 표기 변형끼리의 합산 득표(대표 제목 결정용)
+      let vt = g.variants[c.book];
+      if (!vt) vt = g.variants[c.book] = { title: c.book, votes: 0, cover: '', colorIdx: c.colorIdx || 0 };
+      vt.votes += v;
+      if (!vt.cover && c.cover) vt.cover = c.cover;
+    });
+    groups.forEach(function (g) {
+      // 대표 제목 = 가장 득표가 많은 표기 변형 (동률이면 먼저 나온 변형)
+      let best = null;
+      Object.keys(g.variants).forEach(function (t) {
+        const vt = g.variants[t];
+        if (!best || vt.votes > best.votes) best = vt;
+      });
+      g.book = best.title;
+      g.cover = best.cover || '';
+      g.colorIdx = best.colorIdx || 0;
+      if (!g.cover) {   // 대표 변형에 표지가 없으면 묶음 안 다른 후보의 표지로 채운다
+        g.list.some(function (c) { if (c.cover) { g.cover = c.cover; return true; } return false; });
+      }
+      g.genres = bookGenreInfo(g.list);
+      delete g.variants;
+    });
+    groups.sort(function (a, b) { return (b.total - a.total) || (a.idx - b.idx); });
+    return groups;
+  }
+  function bookCoverMarkup(book, cover, colorIdx, extraClass) {
+    const cls = extraClass ? (' ' + extraClass) : '';
+    if (cover) {
+      const src = /^https?:\/\//i.test(cover) ? cover : (cover + (cover.indexOf('?') === -1 ? '?' : '&') + 'v=20261226fix');
+      return '<div class="book-cover has-img' + cls + '"><img src="' + esc(src) + '" alt="' + esc(book) + ' 표지"></div>';
+    }
+    return '<div class="book-cover cover-' + ((colorIdx || 0) % 6) + cls + '"><span class="cover-title">' + esc(book) + '</span></div>';
+  }
+  function computeBookRanks(list) {
+    let rank = 1;
+    list.forEach(function (g, i) {
+      if (i > 0 && g.total < list[i - 1].total) rank = i + 1;
+      g.rank = rank;
+    });
+  }
+  function renderBooks() {
+    if (!STATE) return;
+    const allGroups = buildBookGroups();
+    let allBooks = 0, allPeople = 0, allVotes = 0;
+    allGroups.forEach(function (g) { allBooks += 1; allPeople += g.list.length; allVotes += g.total; });
+
+    const genreLabel = activeBooksGenre === 'web' ? '웹소설' : (activeBooksGenre === 'lit' ? '문학' : '전체');
+    if (booksHeadTitleEl) booksHeadTitleEl.textContent = activeBooksGenre === 'all' ? '책별 순위' : (genreLabel + ' 책별 순위');
+    booksSearchInput.placeholder = '책 제목이나 인물 이름으로 찾기 (전체 ' + fmt(allBooks) + '권 · ' + fmt(allPeople) + '명)';
+
+    const genreGroups = activeBooksGenre === 'all' ? allGroups : allGroups.filter(function (g) { return Boolean(g.genres[activeBooksGenre]); });
+    const q = booksQuery.trim().toLowerCase();
+    const qKey = bookGroupKey(booksQuery);
+    const shown = q ? allGroups.filter(function (g) {
+      if (g.book.toLowerCase().indexOf(q) !== -1) return true;
+      if (qKey && g.key.indexOf(qKey) !== -1) return true;   // 띄어쓰기 무시 제목 검색
+      return g.list.some(function (c) {
+        const nm = (c.name || '').toLowerCase();
+        return nm.indexOf(q) !== -1 || (qKey && bookGroupKey(c.name).indexOf(qKey) !== -1);
+      });
+    }) : genreGroups;
+    computeBookRanks(shown);
+
+    let shownPeople = 0, shownVotes = 0;
+    shown.forEach(function (g) { shownPeople += g.list.length; shownVotes += g.total; });
+
+    if (booksHeadNoteEl) booksHeadNoteEl.textContent = q ? '검색 결과' : '합산 득표순';
+    if (booksSummaryEl) {
+      const sumLabel = q ? '검색 결과' : (activeBooksGenre === 'all' ? '전체' : genreLabel);
+      booksSummaryEl.innerHTML =
+        '<span class="bs-item"><span class="bs-label">' + esc(sumLabel) + '</span> <b>' + fmt(shown.length) + '</b>권</span>' +
+        '<span class="bs-sep" aria-hidden="true"></span>' +
+        '<span class="bs-item"><span class="bs-label">합산 득표</span> <b>' + fmt(shownVotes) + '</b>표</span>' +
+        '<span class="bs-sep" aria-hidden="true"></span>' +
+        '<span class="bs-item"><span class="bs-label">인물</span> <b>' + fmt(shownPeople) + '</b>명</span>';
+    }
+
+    if (shown.length === 0) {
+      booksGridEl.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">' + (q ? '‘' + esc(booksQuery.trim()) + '’에 맞는 책이 없어요.' : '표시할 책이 없어요.') + '</div>';
+      return;
+    }
+    booksGridEl.innerHTML = '';
+    shown.forEach(function (g) {
+      const info = g.genres;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'book-card';
+      card.setAttribute('data-book', g.book);
+      card.setAttribute('aria-label', '『' + g.book + '』 ' + g.rank + '위, 합산 ' + fmt(g.total) + '표, 인물 ' + g.list.length + '명. 인물 목록 보기');
+      card.innerHTML =
+        '<span class="book-rank' + (g.rank === 1 ? ' first' : '') + '">' + g.rank + '위</span>' +
+        '<span class="book-card-cover">' + bookCoverMarkup(g.book, g.cover, g.colorIdx, 'book-cover-lg') + '</span>' +
+        '<span class="book-title">『' + esc(g.book) + '』</span>' +
+        '<span class="book-meta"><span class="book-genre-tag' + bookGenreClass(info) + '">' + bookGenreLabel(info) + '</span><span class="book-people">' + g.list.length + '명</span></span>' +
+        '<span class="book-foot"><span class="book-votes">' + fmt(g.total) + '</span><span class="vote-unit">표</span></span>';
+      card.addEventListener('click', function () { openBookModal(g.book); });
+      booksGridEl.appendChild(card);
+    });
+  }
+  function openBookModal(book) {
+    if (!STATE) return;
+    const g = buildBookGroups().filter(function (x) { return x.book === book; })[0];
+    if (!g) return;
+    const votes = {};
+    g.list.forEach(function (c) { votes[c.id] = c.votes || 0; });
+    const sorted = sortByVotes(g.list, votes);
+    const info = g.genres;
+
+    bookModalCover.innerHTML = bookCoverMarkup(g.book, g.cover, g.colorIdx, '');
+    bookModalKicker.textContent = '책별 인물 · ' + g.list.length + '명';
+    bookModalTitle.textContent = '『' + g.book + '』';
+    bookModalMeta.innerHTML = '합산 <b>' + fmt(g.total) + '표</b> · <span class="book-genre-tag' + bookGenreClass(info) + '">' + bookGenreLabel(info) + '</span>';
+
+    bookModalList.innerHTML = '';
+    sorted.forEach(function (c, i) {
+      const v = c.votes || 0;
+      const pct = g.total > 0 ? (v / g.total * 100) : 0;
+      const pctText = g.total > 0 ? pct.toFixed(1) + '%' : '0%';
+      const hasQuote = Boolean(c.quote && c.quote.trim());
+      const unknownNote = isGenderUnknown(c) ? '<div class="bm-note">* 작중 성별 미상</div>' : '';
+      const li = document.createElement('li');
+      li.className = 'bm-row';
+      li.innerHTML =
+        '<div class="bm-row-top">' +
+          '<span class="bm-ranknum' + (i === 0 ? ' first' : '') + '">' + (i + 1) + '</span>' +
+          '<span class="bm-name' + (c.name.length >= 13 ? ' xlong' : (c.name.length >= 9 ? ' long' : '')) + '">' + esc(c.name) + '</span>' +
+          '<span class="bm-votes">' + fmt(v) + '<small>표</small></span>' +
+        '</div>' +
+        '<div class="bm-bar"><span' + (i === 0 ? ' class="first"' : '') + ' style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<div class="bm-sub"><span class="bm-pct">이 책 득표 중 ' + pctText + '</span></div>' +
+        unknownNote +
+        (hasQuote
+          ? '<div class="bm-quote">“' + esc(c.quote) + '”</div>'
+          : '<div class="bm-quote empty">대사 준비 중</div>');
+      bookModalList.appendChild(li);
+    });
+    bookModal.classList.add('open');
+  }
+  function closeBookModal() {
+    if (!bookModal.classList.contains('open')) return;
+    bookModal.classList.remove('open');
+  }
+  function setBooksGenre(next) {
+    activeBooksGenre = (next === 'lit' || next === 'web') ? next : 'all';
+    booksGenreTabBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-genre') === activeBooksGenre);
+    });
+    if (STATE) renderBooks();
+  }
+  booksGenreTabBtns.forEach(function (b) { b.addEventListener('click', function () { setBooksGenre(b.getAttribute('data-genre')); }); });
+  booksSearchInput.addEventListener('input', function () { booksQuery = booksSearchInput.value; renderBooks(); });
+  closeBookModalBtn.addEventListener('click', closeBookModal);
+  bookModal.addEventListener('click', function (ev) { if (ev.target === bookModal) closeBookModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' || ev.key === 'Esc') closeBookModal(); });
 
   function renderRanking() {
     if (!STATE) return;
@@ -2979,11 +3333,13 @@ button:disabled { opacity: 0.55; cursor: default; }
     try { sessionStorage.setItem('novelduce_view', next); } catch (_) {}
     voteView.classList.toggle('active', next === 'vote');
     rankView.classList.toggle('active', next === 'rank');
+    booksView.classList.toggle('active', next === 'books');
     boardView.classList.toggle('active', next === 'board');
     navTabBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === next); });
     toggleBtn.textContent = next === 'vote' ? '순위 보기' : '투표 화면';
     if (STATE) {
       if (next === 'rank') renderRanking();
+      if (next === 'books') renderBooks();
       if (next === 'board') { renderRecBoard(); renderChat(); }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3599,7 +3955,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   // ---------------------------------------------------------------------------
   try {
     const sv = sessionStorage.getItem('novelduce_view');
-    if (sv === 'rank' || sv === 'board') activeView = sv;
+    if (sv === 'rank' || sv === 'board' || sv === 'books') activeView = sv;
   } catch (_) {}
   renderReset();
   setInterval(updateDday, 1000);
