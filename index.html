@@ -191,7 +191,7 @@ body.is-admin .admin-only-block { display: flex !important; }
 
 /* Nav Tabs */
 .nav-tabs {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 6px; margin: 12px auto 14px; padding: 5px; border-radius: 999px;
 }
 @media (max-width: 370px) {
@@ -255,6 +255,8 @@ body.is-admin .admin-only-block { display: flex !important; }
 }
 .vote-notice-plain:active { opacity: 0.72; }
 .search-wrap { margin: 2px 0 12px; }
+.search-wrap.search-row { display: flex; align-items: center; gap: 8px; }
+.search-wrap.search-row .search-input { flex: 1 1 0; width: auto; min-width: 0; }
 .search-input {
   width: 100%; min-height: 42px; padding: 0 16px; border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.42);
@@ -389,6 +391,58 @@ body.is-admin .admin-only-block { display: flex !important; }
   cursor: not-allowed;
   transform: none;
   font-size: 10.5px;
+}
+
+/* 대사 눈 덮개 일괄 ON/OFF — 작은 슬라이드 스위치 (인물 탭 검색창 줄 오른쪽 · 소설 모달) */
+.bm-toolbar { display: flex; justify-content: flex-end; margin: -6px 0 10px; }
+.snow-switch {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 4px 7px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; line-height: 1;
+  cursor: pointer; white-space: nowrap;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.snow-switch:active { transform: scale(0.97); }
+.snow-switch:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.9); outline-offset: 2px; }
+.snow-switch-label { display: inline-block; }
+.snow-switch-track {
+  position: relative; display: block; flex: 0 0 auto;
+  width: 38px; height: 22px; border-radius: 999px;
+  background: rgba(96, 84, 118, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.snow-switch-thumb {
+  position: absolute; top: 50%; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  transform: translateY(-50%);
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 12, 32, 0.35);
+  transition: left 0.18s ease;
+}
+.snow-switch[aria-checked="true"] .snow-switch-track {
+  background: linear-gradient(145deg, #8A6BAE 0%, #6D4F92 100%);
+  border-color: rgba(255, 255, 255, 0.78);
+}
+.snow-switch[aria-checked="true"] .snow-switch-thumb { left: 18px; }
+/* 소설 모달(밝은 배경) 안에서는 같은 스위치를 밝은 테마로 */
+.book-modal .snow-switch {
+  border-color: #D6C8E4;
+  background: #F6F0FA;
+  color: #4B3A62;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.book-modal .snow-switch-track { background: #D5CCDD; border-color: #C6B9D2; }
+.book-modal .snow-switch[aria-checked="true"] .snow-switch-track {
+  background: linear-gradient(145deg, #8A6BAE 0%, #6D4F92 100%);
+  border-color: #7F63A2;
 }
 
 /* REAL SNOW-MELT Spoiler Overlay (no cartoon drawing!) */
@@ -753,6 +807,13 @@ body.is-admin .admin-only-block { display: flex !important; }
   border-radius: 14px;
   background: #FFFFFF;
   border: 1px solid #E8DCD6;
+}
+.copyright-notice {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #3E304F;
+  word-break: keep-all;
 }
 .qa-card.is-notice {
   background: linear-gradient(135deg, rgba(138, 108, 198, 0.14) 0%, rgba(255, 255, 255, 0.96) 100%);
@@ -1334,35 +1395,37 @@ button:disabled { opacity: 0.55; cursor: default; }
   </header>
 
   <nav class="nav-tabs glass" aria-label="화면 전환">
-    <button type="button" class="nav-tab active" data-tab="vote">투표</button>
+    <button type="button" class="nav-tab active" data-tab="vote">인물</button>
+    <button type="button" class="nav-tab" data-tab="books">소설</button>
     <button type="button" class="nav-tab" data-tab="rank">순위</button>
-    <button type="button" class="nav-tab" data-tab="books">책별</button>
-    <button type="button" class="nav-tab" data-tab="board">게시판</button>
   </nav>
 
   <!-- VOTE VIEW -->
-  <section id="view-vote" class="view active" aria-label="투표 화면">
+  <section id="view-vote" class="view active" aria-label="인물 화면">
     <button type="button" id="vote-quote-notice" class="vote-notice-plain">💬 대사가 비어 있는 경우 왼쪽 상단 Q&amp;A → 대사 추천으로 제보 부탁드려요!</button>
     <button type="button" id="vote-gender-notice" class="vote-notice-bar" style="margin-top:4px;">📢 일부 후보는 ‘작중 성별 미상’ 및 비인간 캐릭터를 포함합니다 (자세히 보기: Q&amp;A 공지)</button>
-    <button type="button" id="vote-genre-notice" class="vote-notice-bar" style="margin-top:6px;">📚 문학 / 웹소설 부문 분리 안내 (자세히 보기: Q&amp;A 공지)</button>
     <div class="genre-tabs" id="vote-genre-tabs" role="tablist" aria-label="부문 필터">
       <button type="button" class="genre-tab active" data-genre="all">전체</button>
       <button type="button" class="genre-tab" data-genre="lit">문학</button>
       <button type="button" class="genre-tab" data-genre="web">웹소설</button>
     </div>
-    <div class="search-wrap">
+    <div class="search-wrap search-row">
       <input id="search-input" class="search-input" type="search" placeholder="불러오는 중…">
+      <button type="button" id="vote-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="대사 눈 한 번에 없애기" title="모든 대사 눈 한 번에 없애기">
+        <span class="snow-switch-label">눈</span>
+        <span class="snow-switch-track"><span class="snow-switch-thumb"></span></span>
+      </button>
     </div>
     <div id="candidate-grid" class="grid"><div class="empty-box loading-box">불러오는 중…</div></div>
   </section>
 
   <!-- BOOKS VIEW: 책 제목별로 후보 묶음 (합산 득표순) -->
-  <section id="view-books" class="view" aria-label="책별 화면">
+  <section id="view-books" class="view" aria-label="소설 화면">
     <div class="rank-head">
-      <h2 id="books-head-title">책별 순위</h2>
+      <h2 id="books-head-title">소설 순위</h2>
       <span id="books-head-note" class="rank-total">합산 득표순</span>
     </div>
-    <div class="genre-tabs" id="books-genre-tabs" role="tablist" aria-label="책별 부문 필터">
+    <div class="genre-tabs" id="books-genre-tabs" role="tablist" aria-label="소설 부문 필터">
       <button type="button" class="genre-tab active" data-genre="all">전체</button>
       <button type="button" class="genre-tab" data-genre="lit">문학</button>
       <button type="button" class="genre-tab" data-genre="web">웹소설</button>
@@ -1401,70 +1464,6 @@ button:disabled { opacity: 0.55; cursor: default; }
     </div>
   </section>
 
-  <!-- BOARD VIEW -->
-  <section id="view-board" class="view" aria-label="게시판 화면">
-    <div class="sub-tabs">
-      <button type="button" class="sub-tab glass active" data-sub="rec">후보 추천</button>
-      <button type="button" class="sub-tab glass" data-sub="brag">자랑 및 응원하기</button>
-    </div>
-
-    <!-- 후보 추천 -->
-    <div id="sub-rec" class="sub-panel active">
-      <div class="vote-notice-plain" style="cursor:default;margin-bottom:8px;">⚠️ 웹툰 원작 · 여성 캐릭터는 추천하지 말아 주세요.</div>
-      <div class="rec-banner">
-        원하는 남자가 없다면 추천해 주세요! <b>‘저도 원해요’</b>는 <b>각 후보당 1번씩</b> 누를 수 있고, <b style="color:#e11d48">30개 이상</b> 모이면 투표 후보에 반영됩니다. 대사나 추천 이유는 스포 방지를 위해 눈으로 가려지며, 후보 추천은 <b>하루 인당 3번</b>까지 할 수 있어요.<br>
-        또한 후보 등록 후 <b>24시간 내에 <span style="color:#e11d48">20표</span>도 받지 못한 경우 후보에서 삭제</b>됩니다! 추천한 캐릭터에 꼭 투표해주시길 바랍니다:)
-      </div>
-
-      <form id="rec-form" class="rec-form-card">
-        <div class="rec-form-grid">
-          <input id="rec-name" type="text" placeholder="캐릭터 이름 *" maxlength="30">
-          <input id="rec-book" type="text" placeholder="책 제목 *" maxlength="50">
-        </div>
-        <div class="rec-genre-row" role="group" aria-label="부문 선택">
-          <button type="button" class="rec-genre-btn" data-rgenre="lit">문학</button>
-          <button type="button" class="rec-genre-btn" data-rgenre="web">웹소설</button>
-        </div>
-        <textarea id="rec-reason" placeholder="대사나 추천 이유 (스포 방지 눈으로 가려져 올라가요)" maxlength="200"></textarea>
-        <div id="rec-err" class="form-err"></div>
-        <button type="submit" class="rec-submit">추천하기</button>
-      </form>
-
-      <div class="search-wrap" style="margin: 12px 0 10px;">
-        <input id="rec-search-input" class="search-input" type="search" placeholder="추천 후보 검색 (이름·책 제목)">
-      </div>
-
-      <div id="rec-list" class="rec-list"></div>
-      <div class="manage-row admin-only-block" style="margin-top:12px;">
-        <button type="button" class="reset-btn glass" id="reset-rec-daily">오늘 추천 횟수(3회) 전체 초기화</button>
-      </div>
-    </div>
-
-    <!-- 자랑 및 응원하기 (익명 단톡방) -->
-    <div id="sub-brag" class="sub-panel">
-      <div class="chat-shell">
-        <div class="chat-head">
-          투표한 최애를 자랑하고 응원하는 방입니다. 연말 덕담도 좋아요! (익명 · 욕설/비난/스포 금지, 메시지 클릭 신고 · 꾹 눌러 답글 · 위반 시 강퇴)
-        </div>
-        <div id="chat-stream" class="chat-stream"></div>
-        <form id="chat-form" class="chat-form">
-          <div id="reply-bar" class="reply-bar" hidden>
-            <div class="reply-bar-info">
-              <span id="reply-bar-title" class="reply-bar-title">익명에게 답장</span>
-              <span id="reply-bar-text" class="reply-bar-text"></span>
-            </div>
-            <button type="button" id="reply-bar-close" class="reply-bar-close" aria-label="답글 취소">×</button>
-          </div>
-          <div class="chat-row">
-            <input id="chat-input" class="chat-input" type="text" placeholder="자랑이나 응원 한 마디 남기기 (익명)" maxlength="180">
-            <button type="submit" class="chat-send glass">전송</button>
-          </div>
-          <div id="chat-err" class="form-err" style="color:#FFE1DC;min-height:14px;margin:0 6px;"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <footer class="credit">글꼴 출처: ZEN SERIF (젠세리프)</footer>
 </main>
 
@@ -1474,12 +1473,18 @@ button:disabled { opacity: 0.55; cursor: default; }
       <div class="bm-head">
         <div id="book-modal-cover" class="bm-cover"></div>
         <div class="bm-head-main">
-          <div id="book-modal-kicker" class="bm-kicker">책별 인물</div>
+          <div id="book-modal-kicker" class="bm-kicker">소설 인물</div>
           <h3 id="book-modal-title" class="bm-title">『』</h3>
           <div id="book-modal-meta" class="bm-meta"></div>
         </div>
       </div>
       <button id="close-book-modal" type="button" class="modal-close" aria-label="닫기">×</button>
+    </div>
+    <div class="bm-toolbar">
+      <button type="button" id="book-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="대사 눈 한 번에 없애기" title="모든 대사 눈 한 번에 없애기">
+        <span class="snow-switch-label">눈</span>
+        <span class="snow-switch-track"><span class="snow-switch-thumb"></span></span>
+      </button>
     </div>
     <ol id="book-modal-list" class="bm-list"></ol>
     <p class="bm-foot-note">* 작중 성별 미상 표기는 순위 탭과 같은 기준을 따릅니다.</p>
@@ -1517,6 +1522,9 @@ button:disabled { opacity: 0.55; cursor: default; }
       <div class="qna-subtabs" role="tablist" aria-label="질문 분류">
         <button type="button" class="qna-subtab active" data-qsub="inquiry">문의</button>
         <button type="button" class="qna-subtab" data-qsub="quote">대사 추천</button>
+      </div>
+      <div class="qa-card is-notice copyright-notice" id="copyright-notice">
+        본 사이트는 비영리 독서 아카이브이며, 표지 이미지 등 저작권과 관련한 문제가 있거나 삭제 요청이 있을 경우 @much_smoother로 연락 주시면 확인 후 즉시 조치하겠습니다.
       </div>
 
       <!-- Subtab: 문의 -->
@@ -1801,10 +1809,6 @@ button:disabled { opacity: 0.55; cursor: default; }
     updateCountsOnly();
     if (activeView === 'rank') renderRanking();
     if (activeView === 'books') renderBooks();
-    if (activeView === 'board') {
-      if (recSignature(STATE.recommendations) !== sigRec) renderRecBoard();
-      if (chatSignature(STATE.chat) !== sigChat) renderChat({ preserveScroll: true });
-    }
     if (pinModal.classList.contains('open')) {
       if (!isAdmin && qaSignature(STATE.qa) !== sigQa) renderQA();
       if (qrecSignature(STATE.quoteRecs) !== sigQrec) renderQuoteRecs();
@@ -1838,8 +1842,7 @@ button:disabled { opacity: 0.55; cursor: default; }
     }
   }
   function schedulePoll() {
-    const delay = (activeView === 'board' && activeSub === 'brag') ? 6000 : 15000;
-    pollTimer = setTimeout(function () { pollOnce().then(schedulePoll); }, delay);
+    pollTimer = setTimeout(function () { pollOnce().then(schedulePoll); }, 15000);
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) pollOnce(); });
 
@@ -1855,7 +1858,6 @@ button:disabled { opacity: 0.55; cursor: default; }
       try {
         await pollOnce();
         updateCountsOnly();
-        if (activeView === 'board' && activeSub === 'rec') renderRecBoard();
         showToast('자정이 지나 오늘의 투표권(20표)과 추천 횟수(3회)가 초기화되었어요!');
       } finally {
         scheduleMidnightReset();
@@ -2218,35 +2220,9 @@ button:disabled { opacity: 0.55; cursor: default; }
   const toggleBtn = document.getElementById('toggle-view');
   const voteView = document.getElementById('view-vote');
   const rankView = document.getElementById('view-rank');
-  const boardView = document.getElementById('view-board');
   const booksView = document.getElementById('view-books');
   const navTabBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
-  const subTabBtns = Array.prototype.slice.call(document.querySelectorAll('.sub-tab'));
-  const subRecPanel = document.getElementById('sub-rec');
-  const subBragPanel = document.getElementById('sub-brag');
   const resetSlot = document.getElementById('reset-slot');
-  const resetRecDailyBtn = document.getElementById('reset-rec-daily');
-
-  const recForm = document.getElementById('rec-form');
-  const recNameInput = document.getElementById('rec-name');
-  const recBookInput = document.getElementById('rec-book');
-  const recReasonInput = document.getElementById('rec-reason');
-  const recGenreBtns = Array.prototype.slice.call(document.querySelectorAll('.rec-genre-btn'));
-  let selectedRecGenre = '';
-  recGenreBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      selectedRecGenre = b.getAttribute('data-rgenre') || '';
-      recGenreBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
-    });
-  });
-  const recErr = document.getElementById('rec-err');
-  const recListEl = document.getElementById('rec-list');
-  const recSearchInput = document.getElementById('rec-search-input');
-
-  const chatStream = document.getElementById('chat-stream');
-  const chatForm = document.getElementById('chat-form');
-  const chatInput = document.getElementById('chat-input');
-  const chatErr = document.getElementById('chat-err');
 
   const openAddBtn = document.getElementById('open-add');
   const closeAddBtn = document.getElementById('close-add');
@@ -2295,7 +2271,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   const deadlineSaveBtn = document.getElementById('deadline-save');
   const bannedListEl = document.getElementById('banned-list');
 
-  let activeView = 'vote', activeSub = 'rec', activeGenre = 'all', activeRankGenre = 'lit';
+  let activeView = 'vote', activeGenre = 'all', activeRankGenre = 'lit';
   const rankHeadTitleEl = document.getElementById('rank-head-title');
   const voteGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#vote-genre-tabs .genre-tab'));
   const rankGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#rank-genre-tabs .genre-tab'));
@@ -2370,12 +2346,17 @@ button:disabled { opacity: 0.55; cursor: default; }
     updateCountsOnly();
   }
 
+  function voteSearchPlaceholderText(total) {
+    if (window.matchMedia('(max-width: 480px)').matches) return '이름·책 제목 찾기 (' + total + '명)';
+    const genreLabel = activeGenre === 'web' ? '웹소설 ' : (activeGenre === 'lit' ? '문학 ' : '총 ');
+    return '캐릭터 이름이나 책 제목으로 찾기 (전체 통합검색 · ' + genreLabel + total + '명)';
+  }
+
   function renderVoteGrid() {
     if (!STATE) return;
     const allCands = STATE.candidates;
     const genreCands = filterByGenre(allCands, activeGenre);
-    const genreLabel = activeGenre === 'web' ? '웹소설 ' : (activeGenre === 'lit' ? '문학 ' : '총 ');
-    searchInput.placeholder = '캐릭터 이름이나 책 제목으로 찾기 (전체 통합검색 · ' + genreLabel + genreCands.length + '명)';
+    searchInput.placeholder = voteSearchPlaceholderText(genreCands.length);
     const q = searchQuery.trim().toLowerCase();
     const cands = q ? allCands.filter(function (c) {
       return c.name.toLowerCase().indexOf(q) !== -1 || c.book.toLowerCase().indexOf(q) !== -1;
@@ -2458,6 +2439,63 @@ button:disabled { opacity: 0.55; cursor: default; }
       gridEl.appendChild(card);
     });
     updateCountsOnly();
+    if (voteSnowRevealed) applyAllSnow(gridEl, true, true);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 대사 눈 덮개 일괄 토글 (인물 탭 · 소설 모달)
+  // ---------------------------------------------------------------------------
+  let voteSnowRevealed = false, modalSnowRevealed = false;
+  const voteSnowToggleBtn = document.getElementById('vote-snow-toggle');
+  const bookSnowToggleBtn = document.getElementById('book-snow-toggle');
+  function syncSnowSwitch(btn, on) {
+    if (!btn) return;
+    btn.setAttribute('aria-checked', String(!!on));
+    btn.setAttribute('aria-pressed', String(!!on));
+  }
+
+  function revealSnowWrap(qwrap, instant) {
+    const snow = qwrap.querySelector('.snow-cover');
+    if (!snow) return;
+    if (snow._hideTimer) { clearTimeout(snow._hideTimer); snow._hideTimer = null; }
+    qwrap.classList.remove('sealed');
+    snow.classList.remove('hidden');
+    if (instant) { snow.classList.add('melting', 'hidden'); return; }
+    void snow.offsetWidth;
+    snow.classList.add('melting');
+    snow._hideTimer = setTimeout(function () { snow.classList.add('hidden'); snow._hideTimer = null; }, 860);
+  }
+  function sealSnowWrap(qwrap) {
+    const snow = qwrap.querySelector('.snow-cover');
+    if (!snow) return;
+    if (snow._hideTimer) { clearTimeout(snow._hideTimer); snow._hideTimer = null; }
+    snow.classList.remove('melting', 'hidden');
+    void snow.offsetWidth;
+    qwrap.classList.add('sealed');
+  }
+  function applyAllSnow(root, reveal, instant) {
+    if (!root) return;
+    root.querySelectorAll('.quote-wrap').forEach(function (qwrap) {
+      if (!qwrap.querySelector('.snow-cover')) return;
+      if (reveal) revealSnowWrap(qwrap, instant);
+      else sealSnowWrap(qwrap);
+    });
+  }
+  function setVoteSnowRevealed(next) {
+    voteSnowRevealed = !!next;
+    syncSnowSwitch(voteSnowToggleBtn, voteSnowRevealed);
+    applyAllSnow(gridEl, voteSnowRevealed, false);
+  }
+  function setModalSnowRevealed(next) {
+    modalSnowRevealed = !!next;
+    syncSnowSwitch(bookSnowToggleBtn, modalSnowRevealed);
+    applyAllSnow(bookModalList, modalSnowRevealed, false);
+  }
+  if (voteSnowToggleBtn) {
+    voteSnowToggleBtn.addEventListener('click', function () { setVoteSnowRevealed(!voteSnowRevealed); });
+  }
+  if (bookSnowToggleBtn) {
+    bookSnowToggleBtn.addEventListener('click', function () { setModalSnowRevealed(!modalSnowRevealed); });
   }
 
   function updateCountsOnly() {
@@ -2591,7 +2629,7 @@ button:disabled { opacity: 0.55; cursor: default; }
     allGroups.forEach(function (g) { allBooks += 1; allPeople += g.list.length; allVotes += g.total; });
 
     const genreLabel = activeBooksGenre === 'web' ? '웹소설' : (activeBooksGenre === 'lit' ? '문학' : '전체');
-    if (booksHeadTitleEl) booksHeadTitleEl.textContent = activeBooksGenre === 'all' ? '책별 순위' : (genreLabel + ' 책별 순위');
+    if (booksHeadTitleEl) booksHeadTitleEl.textContent = activeBooksGenre === 'all' ? '소설 순위' : ('소설 순위 · ' + genreLabel);
     booksSearchInput.placeholder = '책 제목이나 인물 이름으로 찾기 (전체 ' + fmt(allBooks) + '권 · ' + fmt(allPeople) + '명)';
 
     const genreGroups = activeBooksGenre === 'all' ? allGroups : allGroups.filter(function (g) { return Boolean(g.genres[activeBooksGenre]); });
@@ -2653,7 +2691,7 @@ button:disabled { opacity: 0.55; cursor: default; }
     const info = g.genres;
 
     bookModalCover.innerHTML = bookCoverMarkup(g.book, g.cover, g.colorIdx, '');
-    bookModalKicker.textContent = '책별 인물 · ' + g.list.length + '명';
+    bookModalKicker.textContent = '소설 인물 · ' + g.list.length + '명';
     bookModalTitle.textContent = '『' + g.book + '』';
     bookModalMeta.innerHTML = '합산 <b>' + fmt(g.total) + '표</b> · <span class="book-genre-tag' + bookGenreClass(info) + '">' + bookGenreLabel(info) + '</span>';
 
@@ -2676,10 +2714,22 @@ button:disabled { opacity: 0.55; cursor: default; }
         '<div class="bm-sub"><span class="bm-pct">이 책 득표 중 ' + pctText + '</span></div>' +
         unknownNote +
         (hasQuote
-          ? '<div class="bm-quote">“' + esc(c.quote) + '”</div>'
+          ? '<div class="quote-wrap sealed" data-role="bmqwrap">' +
+              '<p class="quote" data-role="bmquote">“' + esc(c.quote) + '”</p>' +
+              '<button type="button" class="snow-cover" data-role="bmsnow">대사 (스포주의)</button>' +
+            '</div>'
           : '<div class="bm-quote empty">대사 준비 중</div>');
+      const bmQwrap = li.querySelector('[data-role="bmqwrap"]');
+      if (bmQwrap) {
+        const bmSnow = bmQwrap.querySelector('[data-role="bmsnow"]');
+        const bmQuote = bmQwrap.querySelector('[data-role="bmquote"]');
+        bmSnow.addEventListener('click', function () { revealSnowWrap(bmQwrap, false); });
+        bmQuote.addEventListener('click', function () { sealSnowWrap(bmQwrap); });
+      }
       bookModalList.appendChild(li);
     });
+    modalSnowRevealed = false;
+    syncSnowSwitch(bookSnowToggleBtn, false);
     bookModal.classList.add('open');
   }
   function closeBookModal() {
@@ -2843,489 +2893,6 @@ button:disabled { opacity: 0.55; cursor: default; }
   }
 
   // ---------------------------------------------------------------------------
-  // 후보 추천 (하루 3번 + 각 후보당 저도 원해요 1번 + 30개 반영 + 눈 스포 방지)
-  // ---------------------------------------------------------------------------
-  async function likeRec(item) {
-    if (item.likedByMe) { showToast('이미 이 후보에 ‘저도 원해요’를 눌렀어요!'); return; }
-    item.likedByMe = true; item.likes = (item.likes || 0) + 1;
-    renderRecBoard();
-    try {
-      const r = await api('/api/rec-like', { method: 'POST', body: { recId: item.id } });
-      item.likes = r.likes;
-      renderRecBoard();
-    } catch (e) {
-      if (e.code === 'already') {
-        item.likedByMe = true;
-        if (typeof e.data.likes === 'number') item.likes = e.data.likes;
-      } else if (e.code === 'no_rec') {
-        STATE.recommendations = STATE.recommendations.filter(function (x) { return x.id !== item.id; });
-      } else {
-        item.likedByMe = false; item.likes = Math.max(0, (item.likes || 1) - 1);
-        showToast(e.message || '잠시 후 다시 시도해 주세요.');
-      }
-      renderRecBoard();
-    }
-  }
-
-  async function promoteRec(item) {
-    try {
-      await adminAction({ action: 'rec_promote', recId: item.id });
-      item.promoted = true;
-      showToast(item.name + ' 후보가 투표 목록에 추가됐어요!');
-      await refreshNow();
-    } catch (e) {
-      if (e.code === 'dup_candidate') showToast('이미 투표 후보에 있는 인물이에요!');
-      else if (e.code === 'already') { item.promoted = true; showToast('이미 반영된 추천이에요.'); }
-      else showToast(e.message || '반영하지 못했어요.');
-      renderRecBoard();
-    }
-  }
-
-  async function deleteRec(item) {
-    try {
-      await adminAction({ action: 'rec_delete', recId: item.id });
-      STATE.recommendations = STATE.recommendations.filter(function (x) { return x.id !== item.id; });
-      renderRecBoard();
-      showToast('추천이 삭제됐어요.');
-    } catch (e) {
-      showToast(e.message || '삭제하지 못했어요.');
-    }
-  }
-
-  function renderRecBoard() {
-    if (!STATE) return;
-    sigRec = recSignature(STATE.recommendations);
-    const allItems = STATE.recommendations.slice().sort(function (a, b) {
-      const pDiff = (a.promoted ? 1 : 0) - (b.promoted ? 1 : 0);
-      if (pDiff !== 0) return pDiff;
-      const d = (b.likes || 0) - (a.likes || 0);
-      return d !== 0 ? d : (b.createdAt || 0) - (a.createdAt || 0);
-    });
-    const rawQ = recSearchInput ? recSearchInput.value.trim().toLowerCase() : '';
-    const normQ = rawQ.replace(/\s+/g, '');
-    const items = normQ
-      ? allItems.filter(function (item) {
-          const n = String(item.name || '').toLowerCase();
-          const b = String(item.book || '').toLowerCase();
-          return n.includes(rawQ) || b.includes(rawQ) || n.replace(/\s+/g, '').includes(normQ) || b.replace(/\s+/g, '').includes(normQ);
-        })
-      : allItems;
-    if (allItems.length === 0) {
-      recListEl.innerHTML = '<div class="empty-box">아직 추천된 후보가 없어요.<br>위 칸에서 첫 남자를 추천해 보세요!</div>';
-      return;
-    }
-    if (items.length === 0) {
-      recListEl.innerHTML = '<div class="empty-box">‘' + esc(recSearchInput.value.trim()) + '’에 맞는 추천 후보가 없어요.<br>위 칸에서 새로 추천해 보세요!</div>';
-      return;
-    }
-    recListEl.innerHTML = '';
-    items.forEach(function (item) {
-      const likes = item.likes || 0, pct = Math.min(100, Math.round((likes / REC_GOAL) * 100));
-      const reached = likes >= REC_GOAL, isMine = !!item.likedByMe;
-      const card = document.createElement('div'); card.className = 'rec-card' + (reached ? ' goal' : '');
-      const badgeHtml = item.promoted
-        ? '<span class="rec-badge added">투표 반영 완료</span>'
-        : (reached ? '<span class="rec-badge">30개 달성 · 반영 대기</span>' : '');
-      const rawReason = String(item.reason || '').trim();
-      let recGenreTag = '';
-      let displayReason = rawReason;
-      const gMatch = rawReason.match(/^\[(문학|웹소설)\]\s*/);
-      if (gMatch) {
-        recGenreTag = gMatch[1];
-        displayReason = rawReason.slice(gMatch[0].length).trim();
-      } else {
-        const bKey = (item.book || '').replace(/\s+/g, '').toLowerCase();
-        const nKey = (item.name || '').replace(/\s+/g, '').toLowerCase();
-        if (WEB_NOVEL_BOOKS.has(bKey) || bKey.indexOf('김이월은아이돌이싫어') !== -1 || nKey.indexOf('마법명가차남') !== -1) recGenreTag = '웹소설';
-        else if (KNOWN_LIT_BOOKS.has(bKey) || (STATE.candidates || []).some(function (c) { return (c.book || '').replace(/\s+/g, '').toLowerCase() === bKey; })) recGenreTag = '문학';
-      }
-      const hasReason = Boolean(displayReason);
-      const genreBadge = recGenreTag
-        ? '<span class="rec-genre-badge ' + (recGenreTag === '웹소설' ? 'web' : 'lit') + '">' + recGenreTag + '</span>'
-        : '';
-      card.innerHTML =
-        '<div class="rec-top"><div><div class="rec-name">' + esc(item.name) + '</div><div class="rec-book">『' + esc(item.book) + '』' + genreBadge + '</div></div>' + badgeHtml + '</div>' +
-        (hasReason
-          ? '<div class="quote-wrap sealed" data-role="rqwrap" style="margin-top:9px;">' +
-              '<p class="quote" data-role="rquote">“' + esc(displayReason) + '”</p>' +
-              '<button type="button" class="snow-cover" data-role="rsnow">대사 및 추천 이유(스포주의)</button>' +
-            '</div>'
-          : '') +
-        '<div class="rec-progress"><div class="rec-progress-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="rec-actions">' +
-          '<button type="button" class="want-btn' + (isMine ? ' liked' : '') + '" data-role="want">' +
-            '저도 원해요 · ' + fmt(likes) + ' / ' + REC_GOAL +
-          '</button>' +
-          '<div style="display:flex;gap:6px;">' +
-            (!item.promoted ? '<button type="button" class="promote-btn admin-only" data-role="promote">후보로 반영</button>' : '') +
-            '<button type="button" class="del-btn admin-only" data-role="rdel">삭제</button>' +
-          '</div>' +
-        '</div>';
-
-      if (hasReason) {
-        const rqwrap = card.querySelector('[data-role="rqwrap"]');
-        const rquote = card.querySelector('[data-role="rquote"]');
-        const rsnow = card.querySelector('[data-role="rsnow"]');
-        rsnow.addEventListener('click', function () {
-          rsnow.classList.add('melting'); rqwrap.classList.remove('sealed');
-          setTimeout(function () { rsnow.classList.add('hidden'); }, 860);
-        });
-        rquote.addEventListener('click', function () {
-          rsnow.classList.remove('hidden'); void rsnow.offsetWidth;
-          rsnow.classList.remove('melting'); rqwrap.classList.add('sealed');
-        });
-      }
-      card.querySelector('[data-role="want"]').addEventListener('click', function () { likeRec(item); });
-      const promBtn = card.querySelector('[data-role="promote"]');
-      if (promBtn) promBtn.addEventListener('click', function () { promoteRec(item); });
-      card.querySelector('[data-role="rdel"]').addEventListener('click', function () { deleteRec(item); });
-      recListEl.appendChild(card);
-    });
-  }
-
-  if (recSearchInput) {
-    recSearchInput.addEventListener('input', renderRecBoard);
-  }
-
-  recForm.addEventListener('submit', async function (ev) {
-    ev.preventDefault();
-    if (!STATE) return;
-    if (STATE.me.recsRemaining <= 0) {
-      recErr.textContent = '후보 추천은 하루에 인당 3번만 할 수 있어요. 내일 다시 추천해 주세요!';
-      return;
-    }
-    const name = recNameInput.value.trim(), book = recBookInput.value.trim(), reason = recReasonInput.value.trim();
-    if (!name || !book) { recErr.textContent = '캐릭터 이름과 책 제목을 입력해 주세요.'; return; }
-    if (!selectedRecGenre) { recErr.textContent = '문학 / 웹소설 중 하나를 선택해 주세요.'; return; }
-    if (hasProfanity(name) || hasProfanity(book) || hasProfanity(reason)) { recErr.textContent = '따뜻한 표현으로 적어 주세요.'; return; }
-    const taggedReason = (selectedRecGenre === 'web' ? '[웹소설] ' : '[문학] ') + reason;
-    const nName = norm(name), nBook = norm(book);
-    if (STATE.candidates.find(function (c) { return norm(c.name) === nName && norm(c.book) === nBook; })) {
-      recErr.textContent = '이미 투표 후보에 있는 인물이에요! ‘투표’ 탭에서 만나실 수 있어요.';
-      showToast('이미 투표 후보에 있는 인물이에요!'); return;
-    }
-    if (STATE.recommendations.find(function (r) { return norm(r.name) === nName && norm(r.book) === nBook; })) {
-      recErr.textContent = '이미 추천 게시판에 올라와 있어요! 아래에서 ‘저도 원해요’를 눌러 주세요.';
-      showToast('이미 추천 게시판에 있어요!'); return;
-    }
-    recErr.textContent = '';
-    const submitBtn = recForm.querySelector('.rec-submit');
-    submitBtn.disabled = true;
-    try {
-      const r = await api('/api/rec', { method: 'POST', body: { name: name, book: book, reason: taggedReason.trim() } });
-      STATE.me.recsRemaining = r.remaining;
-      STATE.me.recsUsedToday = REC_DAILY_LIMIT - r.remaining;
-      STATE.recommendations.unshift(r.rec);
-      recForm.reset();
-      selectedRecGenre = '';
-      recGenreBtns.forEach(function (x) { x.classList.remove('active'); });
-      renderRecBoard();
-      showToast(name + ' 추천 완료! (오늘 남은 추천 ' + r.remaining + '회)');
-    } catch (e) {
-      if (e.code === 'limit') STATE.me.recsRemaining = 0;
-      recErr.textContent = e.message;
-      showToast(e.message);
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-
-  // ---------------------------------------------------------------------------
-  // 자랑 및 응원하기 (익명 단톡방 + 신고 + 관리자 강퇴)
-  // ---------------------------------------------------------------------------
-  let activeReportMsgId = null;
-  let activeReplyMenuMsgId = null;
-  let replyTarget = null;
-  const replyBarEl = document.getElementById('reply-bar');
-  const replyBarTitleEl = document.getElementById('reply-bar-title');
-  const replyBarTextEl = document.getElementById('reply-bar-text');
-  const replyBarCloseBtn = document.getElementById('reply-bar-close');
-
-  function setReplyTarget(m) {
-    replyTarget = m ? {
-      id: m.id,
-      sender: (m.isSeed && m.sender) ? m.sender : '익명',
-      text: String(m.text || '').replace(/\s+/g, ' ').trim().slice(0, 80),
-    } : null;
-    if (replyBarEl) {
-      if (replyTarget) {
-        replyBarTitleEl.textContent = replyTarget.sender + '에게 답장';
-        replyBarTextEl.textContent = replyTarget.text;
-        replyBarEl.hidden = false;
-      } else {
-        replyBarEl.hidden = true;
-      }
-    }
-  }
-  if (replyBarCloseBtn) {
-    replyBarCloseBtn.addEventListener('click', function () {
-      setReplyTarget(null);
-      chatInput.focus({ preventScroll: true });
-    });
-  }
-
-  function renderChat(opts) {
-    if (!STATE) return;
-    const isInitial = chatStream.children.length === 0;
-    const prevScrollTop = chatStream.scrollTop;
-    const prevScrollHeight = chatStream.scrollHeight;
-    const distFromBottom = prevScrollHeight - prevScrollTop - chatStream.clientHeight;
-    const preserveScroll = !!(opts && opts.preserveScroll) && !isInitial;
-    const forceBottom = !!(opts && opts.forceBottom);
-    sigChat = chatSignature(STATE.chat);
-    const msgs = STATE.chat;
-    chatStream.innerHTML = '';
-    msgs.forEach(function (m) {
-      const isMine = !!m.mine;
-      const canReport = !m.isSeed && !isMine;
-      const isRepOpen = canReport && (activeReportMsgId === m.id || (isAdmin && m.reports > 0));
-      const isReplyMenuOpen = activeReplyMenuMsgId === m.id;
-      const box = document.createElement('div');
-      box.className = 'msg ' + (isMine ? 'mine' : 'other') + (canReport ? ' has-rep' : '') + (isRepOpen ? ' show-rep' : '');
-      box.dataset.msgId = m.id;
-      const quoteHtml = (m.replyToId && m.replyToText)
-        ? '<button type="button" class="msg-reply-quote" data-role="rjump" data-target="' + esc(m.replyToId) + '">' +
-            '<span class="msg-reply-sender">' + esc(m.replyToSender || '익명') + '에게 답장</span>' +
-            '<span class="msg-reply-text">' + esc(m.replyToText) + '</span>' +
-          '</button>'
-        : '';
-      box.innerHTML =
-        (m.isSeed ? '<div class="msg-sender">' + esc(m.sender) + '</div>' : (!isMine ? '<div class="msg-sender">익명</div>' : '')) +
-        '<div class="msg-row">' +
-          '<div class="msg-bubble">' + quoteHtml + '<div>' + esc(m.text) + '</div></div>' +
-          '<button type="button" class="msg-like' + (m.likedByMe ? ' on' : '') + '" data-role="mlike" aria-label="좋아요">' +
-            '<span class="hl">' + (m.likedByMe ? '♥' : '♡') + '</span>' +
-            (m.likes ? '<span>' + m.likes + '</span>' : '') +
-          '</button>' +
-        '</div>' +
-        (isReplyMenuOpen ? '<div class="msg-reply-menu"><button type="button" class="msg-reply-pill" data-role="mreply">↳ 답글 달기</button></div>' : '') +
-        '<div class="msg-meta">' +
-          '<span>' + esc(m.time || '') + '</span>' +
-          (canReport ? '<button type="button" class="msg-act" data-role="mrep">신고' + (m.reports ? ' (' + m.reports + ')' : '') + '</button>' : '') +
-          (isAdmin && !m.isSeed ? '<button type="button" class="msg-act" data-role="mdel">삭제</button>' : '') +
-          (isAdmin && !m.isSeed && !isMine ? '<button type="button" class="msg-act" data-role="mkick" style="color:#FFD2CC;">강퇴</button>' : '') +
-        '</div>';
-
-      const likeBtn = box.querySelector('[data-role="mlike"]');
-      if (likeBtn) likeBtn.addEventListener('click', async function (ev) {
-        ev.stopPropagation();
-        if (likeBtn.disabled) return;
-        likeBtn.disabled = true;
-        try {
-          const r = await api('/api/chat-like', { method: 'POST', body: { id: m.id } });
-          m.likedByMe = !!r.liked;
-          m.likes = typeof r.likes === 'number' ? r.likes : (m.likes || 0);
-          renderChat({ preserveScroll: true });
-        } catch (e) {
-          showToast(e.message || '하트를 누르지 못했어요.');
-        } finally {
-          likeBtn.disabled = false;
-        }
-      });
-
-      const bubble = box.querySelector('.msg-bubble');
-      const rjumpBtn = box.querySelector('[data-role="rjump"]');
-      if (rjumpBtn) {
-        rjumpBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          const tid = rjumpBtn.dataset.target;
-          const orig = tid ? chatStream.querySelector('[data-msg-id="' + CSS.escape(tid) + '"]') : null;
-          if (orig) {
-            orig.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            orig.classList.add('flash');
-            setTimeout(function () { orig.classList.remove('flash'); }, 1100);
-          } else {
-            showToast('원본 메시지를 찾을 수 없어요.');
-          }
-        });
-      }
-      const mreplyBtn = box.querySelector('[data-role="mreply"]');
-      if (mreplyBtn) {
-        mreplyBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          activeReplyMenuMsgId = null;
-          setReplyTarget(m);
-          renderChat();
-          chatInput.focus({ preventScroll: true });
-        });
-      }
-      if (bubble) {
-        let lpTimer = null;
-        let lpFired = false;
-        const startLP = function () {
-          lpFired = false;
-          if (lpTimer) clearTimeout(lpTimer);
-          lpTimer = setTimeout(function () {
-            lpFired = true;
-            activeReplyMenuMsgId = m.id;
-            renderChat();
-          }, 420);
-        };
-        const cancelLP = function () {
-          if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
-        };
-        bubble.addEventListener('pointerdown', function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest('[data-role="rjump"]')) return;
-          startLP();
-        });
-        bubble.addEventListener('pointerup', cancelLP);
-        bubble.addEventListener('pointerleave', cancelLP);
-        bubble.addEventListener('pointercancel', cancelLP);
-        bubble.addEventListener('pointermove', cancelLP);
-        bubble.addEventListener('contextmenu', function (ev) {
-          ev.preventDefault();
-          cancelLP();
-          activeReplyMenuMsgId = m.id;
-          renderChat();
-        });
-        if (canReport) {
-          bubble.addEventListener('click', function (ev) {
-            if (ev.target && ev.target.closest && ev.target.closest('[data-role="rjump"]')) return;
-            ev.stopPropagation();
-            if (lpFired) { lpFired = false; return; }
-            if (activeReplyMenuMsgId) {
-              activeReplyMenuMsgId = null;
-              renderChat();
-              return;
-            }
-            const willOpen = activeReportMsgId !== m.id;
-            activeReportMsgId = willOpen ? m.id : null;
-            chatStream.querySelectorAll('.msg.show-rep').forEach(function (el) {
-              if (!isAdmin || !el.dataset.hasReports) el.classList.remove('show-rep');
-            });
-            if (willOpen) box.classList.add('show-rep');
-          });
-          if (m.reports > 0) box.dataset.hasReports = '1';
-        }
-      }
-
-      const rep = box.querySelector('[data-role="mrep"]');
-      if (rep) rep.addEventListener('click', async function (ev) {
-        ev.stopPropagation();
-        try {
-          const r = await api('/api/chat-report', { method: 'POST', body: { id: m.id } });
-          m.reports = r.reports; renderChat();
-          showToast('신고가 접수됐어요. 관리자가 확인 후 조치합니다.');
-        } catch (e) {
-          if (e.code === 'already') {
-            if (typeof e.data.reports === 'number') { m.reports = e.data.reports; renderChat(); }
-            showToast('이미 신고한 메시지예요.');
-          } else {
-            showToast(e.message || '신고하지 못했어요.');
-          }
-        }
-      });
-      const del = box.querySelector('[data-role="mdel"]');
-      if (del) del.addEventListener('click', async function () {
-        try {
-          await adminAction({ action: 'chat_delete', id: m.id });
-          STATE.chat = STATE.chat.filter(function (x) { return x.id !== m.id; });
-          renderChat();
-        } catch (e) { showToast(e.message || '삭제하지 못했어요.'); }
-      });
-      const kick = box.querySelector('[data-role="mkick"]');
-      if (kick) kick.addEventListener('click', async function () {
-        try {
-          const r = await adminAction({ action: 'chat_ban', id: m.id });
-          const removed = r.removedIds || [m.id];
-          STATE.chat = STATE.chat.filter(function (x) { return removed.indexOf(x.id) === -1; });
-          renderChat();
-          showToast('해당 작성자를 강퇴(차단)했어요.');
-          if (isAdmin) loadAdminData();
-        } catch (e) { showToast(e.message || '강퇴하지 못했어요.'); }
-      });
-      chatStream.appendChild(box);
-    });
-    if (forceBottom || isInitial) {
-      chatStream.scrollTop = chatStream.scrollHeight;
-    } else if (preserveScroll) {
-      chatStream.scrollTop = prevScrollTop;
-    } else if (distFromBottom < 120) {
-      chatStream.scrollTop = chatStream.scrollHeight;
-    } else {
-      chatStream.scrollTop = prevScrollTop;
-    }
-  }
-
-  const chatSendBtn = document.querySelector('.chat-send');
-  if (chatSendBtn) {
-    chatSendBtn.addEventListener('pointerdown', function (ev) { ev.preventDefault(); });
-    chatSendBtn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
-  }
-
-  chatForm.addEventListener('submit', async function (ev) {
-    ev.preventDefault();
-    if (!STATE) return;
-    if (STATE.me.banned) {
-      chatErr.textContent = '스포·규칙 위반으로 강퇴(차단)되어 작성할 수 없습니다.';
-      return;
-    }
-    const text = chatInput.value.trim();
-    if (!text) { chatInput.focus({ preventScroll: true }); return; }
-    if (hasProfanity(text)) {
-      chatErr.textContent = '욕설·비난 표현은 올릴 수 없어요.';
-      chatInput.focus({ preventScroll: true });
-      return;
-    }
-    chatErr.textContent = '';
-    const btn = chatForm.querySelector('.chat-send');
-    if (btn) btn.disabled = true;
-    try {
-      const payload = replyTarget ? { text: text, replyToId: replyTarget.id } : { text: text };
-      const r = await api('/api/chat', { method: 'POST', body: payload });
-      STATE.chat.push(r.message);
-      chatInput.value = '';
-      setReplyTarget(null);
-      renderChat();
-      // Keep keyboard & full-screen chat room locked open!
-      chatInput.focus({ preventScroll: true });
-      requestAnimationFrame(syncChatKeyboard);
-    } catch (e) {
-      chatErr.textContent = e.message;
-      if (e.code === 'banned') STATE.me.banned = true;
-      chatInput.focus({ preventScroll: true });
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
-
-  // Keyboard-aware full-viewport chat room sizing (iOS visualViewport)
-  const chatShell = document.querySelector('.chat-shell');
-  function syncChatKeyboard() {
-    if (!chatShell) return;
-    const isChatTab = activeView === 'board' && activeSub === 'brag';
-    const focused = document.activeElement === chatInput;
-    const vv = window.visualViewport;
-    if (isChatTab && focused && vv && vv.height < window.innerHeight * 0.86) {
-      document.body.classList.add('chat-kb-open');
-      chatShell.style.top = Math.max(8, Math.round(vv.offsetTop + 8)) + 'px';
-      chatShell.style.height = Math.max(180, Math.round(vv.height - 16)) + 'px';
-      requestAnimationFrame(function () { chatStream.scrollTop = chatStream.scrollHeight; });
-    } else if (isChatTab && focused) {
-      // Fallback for WebViews where visualViewport doesn't shrink before animation finishes
-      document.body.classList.add('chat-kb-open');
-      chatShell.style.top = '8px';
-      chatShell.style.height = 'calc(100dvh - 16px)';
-      requestAnimationFrame(function () { chatStream.scrollTop = chatStream.scrollHeight; });
-    } else {
-      document.body.classList.remove('chat-kb-open');
-      chatShell.style.top = '';
-      chatShell.style.height = '';
-    }
-  }
-  chatInput.addEventListener('focus', function () {
-    setTimeout(syncChatKeyboard, 80);
-    setTimeout(syncChatKeyboard, 320);
-  });
-  chatInput.addEventListener('blur', function () {
-    setTimeout(syncChatKeyboard, 120);
-  });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncChatKeyboard);
-    window.visualViewport.addEventListener('scroll', syncChatKeyboard);
-  }
-
-  // ---------------------------------------------------------------------------
   // Views / tabs
   // ---------------------------------------------------------------------------
   function setView(next) {
@@ -3334,25 +2901,13 @@ button:disabled { opacity: 0.55; cursor: default; }
     voteView.classList.toggle('active', next === 'vote');
     rankView.classList.toggle('active', next === 'rank');
     booksView.classList.toggle('active', next === 'books');
-    boardView.classList.toggle('active', next === 'board');
     navTabBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === next); });
-    toggleBtn.textContent = next === 'vote' ? '순위 보기' : '투표 화면';
+    toggleBtn.textContent = next === 'vote' ? '순위 보기' : '인물 화면';
     if (STATE) {
       if (next === 'rank') renderRanking();
       if (next === 'books') renderBooks();
-      if (next === 'board') { renderRecBoard(); renderChat(); }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function setSub(next) {
-    activeSub = next;
-    subTabBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-sub') === next); });
-    subRecPanel.classList.toggle('active', next === 'rec');
-    subBragPanel.classList.toggle('active', next === 'brag');
-    if (STATE) {
-      if (next === 'brag') renderChat({ forceBottom: true });
-      if (next === 'rec') renderRecBoard();
-    }
   }
   function setGenre(next) {
     activeGenre = (next === 'lit' || next === 'web') ? next : 'all';
@@ -3375,9 +2930,11 @@ button:disabled { opacity: 0.55; cursor: default; }
   voteGenreTabBtns.forEach(function (b) { b.addEventListener('click', function () { setGenre(b.getAttribute('data-genre')); }); });
   rankGenreTabBtns.forEach(function (b) { b.addEventListener('click', function () { setRankGenre(b.getAttribute('data-genre')); }); });
   navTabBtns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-tab')); }); });
-  subTabBtns.forEach(function (b) { b.addEventListener('click', function () { setSub(b.getAttribute('data-sub')); }); });
   toggleBtn.addEventListener('click', function () { setView(activeView === 'vote' ? 'rank' : 'vote'); });
   searchInput.addEventListener('input', function () { searchQuery = searchInput.value; renderVoteGrid(); });
+  window.addEventListener('resize', function () {
+    if (STATE) searchInput.placeholder = voteSearchPlaceholderText(filterByGenre(STATE.candidates, activeGenre).length);
+  });
 
   function renderReset() {
     if (!confirmReset) {
@@ -3400,13 +2957,6 @@ button:disabled { opacity: 0.55; cursor: default; }
     try {
       await adminAction({ action: 'reset_daily_votes' });
       showToast('오늘 투표권이 20표로 초기화됐어요. (투표수는 유지)');
-      await refreshNow();
-    } catch (e) { showToast(e.message || '초기화하지 못했어요.'); }
-  });
-  if (resetRecDailyBtn) resetRecDailyBtn.addEventListener('click', async function () {
-    try {
-      await adminAction({ action: 'reset_daily_recs' });
-      showToast('오늘 추천 횟수(3회)가 전체 초기화됐어요.');
       await refreshNow();
     } catch (e) { showToast(e.message || '초기화하지 못했어요.'); }
   });
@@ -3500,7 +3050,6 @@ button:disabled { opacity: 0.55; cursor: default; }
     }
     if (adminToolsEl) adminToolsEl.style.display = isAdmin ? 'block' : 'none';
     if (isAdmin) loadAdminData();
-    if (activeView === 'board' && activeSub === 'brag') renderChat();
     if (activeView === 'rank') renderRanking();
     if (pinModal.classList.contains('open')) renderQA();
   }
@@ -3804,16 +3353,6 @@ button:disabled { opacity: 0.55; cursor: default; }
       pinModal.classList.add('open');
     });
   }
-  const voteGenreNoticeBtn = document.getElementById('vote-genre-notice');
-  if (voteGenreNoticeBtn) {
-    voteGenreNoticeBtn.addEventListener('click', function () {
-      pinErr.textContent = ''; fPin.value = '';
-      modalTabs[1].textContent = isAdmin ? '관리자 종료' : '관리자 인증';
-      activeQnaSub = 'inquiry';
-      setModalTab('qna');
-      pinModal.classList.add('open');
-    });
-  }
   closePinBtn.addEventListener('click', function () { pinModal.classList.remove('open'); });
   pinModal.addEventListener('click', function (ev) { if (ev.target === pinModal) pinModal.classList.remove('open'); });
   pinForm.addEventListener('submit', async function (ev) {
@@ -3955,7 +3494,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   // ---------------------------------------------------------------------------
   try {
     const sv = sessionStorage.getItem('novelduce_view');
-    if (sv === 'rank' || sv === 'board' || sv === 'books') activeView = sv;
+    if (sv === 'rank' || sv === 'books') activeView = sv;
   } catch (_) {}
   renderReset();
   setInterval(updateDday, 1000);
