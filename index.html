@@ -237,23 +237,6 @@ body.is-admin .admin-only-block { display: flex !important; }
   transform: scale(0.99);
   background: rgba(255, 252, 248, 0.96);
 }
-.vote-notice-plain {
-  width: 100%;
-  display: block;
-  margin: 0 0 8px;
-  padding: 2px 4px;
-  border: none;
-  background: transparent;
-  color: rgba(255, 248, 242, 0.90);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-  text-shadow: 0 1px 6px rgba(24, 16, 36, 0.42);
-  cursor: pointer;
-}
-.vote-notice-plain:active { opacity: 0.72; }
 .search-wrap { margin: 2px 0 12px; }
 .search-wrap.search-row { display: flex; align-items: center; gap: 8px; }
 .search-wrap.search-row .search-input { flex: 1 1 0; width: auto; min-width: 0; }
@@ -1402,7 +1385,6 @@ button:disabled { opacity: 0.55; cursor: default; }
 
   <!-- VOTE VIEW -->
   <section id="view-vote" class="view active" aria-label="인물 화면">
-    <button type="button" id="vote-quote-notice" class="vote-notice-plain">💬 대사가 비어 있는 경우 왼쪽 상단 Q&amp;A → 대사 추천으로 제보 부탁드려요!</button>
     <button type="button" id="vote-gender-notice" class="vote-notice-bar" style="margin-top:4px;">📢 일부 후보는 ‘작중 성별 미상’ 및 비인간 캐릭터를 포함합니다 (자세히 보기: Q&amp;A 공지)</button>
     <div class="genre-tabs" id="vote-genre-tabs" role="tablist" aria-label="부문 필터">
       <button type="button" class="genre-tab active" data-genre="all">전체</button>
@@ -1411,8 +1393,8 @@ button:disabled { opacity: 0.55; cursor: default; }
     </div>
     <div class="search-wrap search-row">
       <input id="search-input" class="search-input" type="search" placeholder="불러오는 중…">
-      <button type="button" id="vote-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="대사 눈 한 번에 없애기" title="모든 대사 눈 한 번에 없애기">
-        <span class="snow-switch-label">눈</span>
+      <button type="button" id="vote-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="전체 대사 한 번에 보기" title="전체 대사 한 번에 보기">
+        <span class="snow-switch-label">전체 대사</span>
         <span class="snow-switch-track"><span class="snow-switch-thumb"></span></span>
       </button>
     </div>
@@ -1425,9 +1407,8 @@ button:disabled { opacity: 0.55; cursor: default; }
       <h2 id="books-head-title">소설 순위</h2>
       <span id="books-head-note" class="rank-total">합산 득표순</span>
     </div>
-    <div class="genre-tabs" id="books-genre-tabs" role="tablist" aria-label="소설 부문 필터">
-      <button type="button" class="genre-tab active" data-genre="all">전체</button>
-      <button type="button" class="genre-tab" data-genre="lit">문학</button>
+    <div class="genre-tabs" id="books-genre-tabs" role="tablist" aria-label="소설 부문 필터" style="grid-template-columns: repeat(2, 1fr);">
+      <button type="button" class="genre-tab active" data-genre="lit">문학</button>
       <button type="button" class="genre-tab" data-genre="web">웹소설</button>
     </div>
     <div id="books-summary" class="books-summary glass" aria-live="polite"></div>
@@ -1481,8 +1462,8 @@ button:disabled { opacity: 0.55; cursor: default; }
       <button id="close-book-modal" type="button" class="modal-close" aria-label="닫기">×</button>
     </div>
     <div class="bm-toolbar">
-      <button type="button" id="book-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="대사 눈 한 번에 없애기" title="모든 대사 눈 한 번에 없애기">
-        <span class="snow-switch-label">눈</span>
+      <button type="button" id="book-snow-toggle" class="snow-switch" role="switch" aria-checked="false" aria-pressed="false" aria-label="전체 대사 한 번에 보기" title="전체 대사 한 번에 보기">
+        <span class="snow-switch-label">전체 대사</span>
         <span class="snow-switch-track"><span class="snow-switch-thumb"></span></span>
       </button>
     </div>
@@ -2277,7 +2258,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   const rankGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#rank-genre-tabs .genre-tab'));
 
   // 책별 탭
-  let activeBooksGenre = 'all', booksQuery = '';
+  let activeBooksGenre = 'lit', booksQuery = '';
   const booksGenreTabBtns = Array.prototype.slice.call(document.querySelectorAll('#books-genre-tabs .genre-tab'));
   const booksHeadTitleEl = document.getElementById('books-head-title');
   const booksHeadNoteEl = document.getElementById('books-head-note');
@@ -2628,11 +2609,12 @@ button:disabled { opacity: 0.55; cursor: default; }
     let allBooks = 0, allPeople = 0, allVotes = 0;
     allGroups.forEach(function (g) { allBooks += 1; allPeople += g.list.length; allVotes += g.total; });
 
-    const genreLabel = activeBooksGenre === 'web' ? '웹소설' : (activeBooksGenre === 'lit' ? '문학' : '전체');
-    if (booksHeadTitleEl) booksHeadTitleEl.textContent = activeBooksGenre === 'all' ? '소설 순위' : ('소설 순위 · ' + genreLabel);
-    booksSearchInput.placeholder = '책 제목이나 인물 이름으로 찾기 (전체 ' + fmt(allBooks) + '권 · ' + fmt(allPeople) + '명)';
-
-    const genreGroups = activeBooksGenre === 'all' ? allGroups : allGroups.filter(function (g) { return Boolean(g.genres[activeBooksGenre]); });
+    const genreLabel = activeBooksGenre === 'web' ? '웹소설' : '문학';
+    if (booksHeadTitleEl) booksHeadTitleEl.textContent = '소설 순위 · ' + genreLabel;
+    const genreGroups = allGroups.filter(function (g) { return Boolean(g.genres[activeBooksGenre]); });
+    let genrePeople = 0;
+    genreGroups.forEach(function (g) { genrePeople += g.list.length; });
+    booksSearchInput.placeholder = '책 제목이나 인물 이름으로 찾기 (' + genreLabel + ' ' + fmt(genreGroups.length) + '권 · ' + fmt(genrePeople) + '명)';
     const q = booksQuery.trim().toLowerCase();
     const qKey = bookGroupKey(booksQuery);
     const shown = q ? allGroups.filter(function (g) {
@@ -2650,7 +2632,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 
     if (booksHeadNoteEl) booksHeadNoteEl.textContent = q ? '검색 결과' : '합산 득표순';
     if (booksSummaryEl) {
-      const sumLabel = q ? '검색 결과' : (activeBooksGenre === 'all' ? '전체' : genreLabel);
+      const sumLabel = q ? '검색 결과' : genreLabel;
       booksSummaryEl.innerHTML =
         '<span class="bs-item"><span class="bs-label">' + esc(sumLabel) + '</span> <b>' + fmt(shown.length) + '</b>권</span>' +
         '<span class="bs-sep" aria-hidden="true"></span>' +
@@ -2737,7 +2719,7 @@ button:disabled { opacity: 0.55; cursor: default; }
     bookModal.classList.remove('open');
   }
   function setBooksGenre(next) {
-    activeBooksGenre = (next === 'lit' || next === 'web') ? next : 'all';
+    activeBooksGenre = (next === 'web') ? 'web' : 'lit';
     booksGenreTabBtns.forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-genre') === activeBooksGenre);
     });
@@ -3333,16 +3315,6 @@ button:disabled { opacity: 0.55; cursor: default; }
     setModalTab('qna');
     pinModal.classList.add('open');
   });
-  const voteQuoteNoticeBtn = document.getElementById('vote-quote-notice');
-  if (voteQuoteNoticeBtn) {
-    voteQuoteNoticeBtn.addEventListener('click', function () {
-      pinErr.textContent = ''; fPin.value = '';
-      modalTabs[1].textContent = isAdmin ? '관리자 종료' : '관리자 인증';
-      activeQnaSub = 'quote';
-      setModalTab('qna');
-      pinModal.classList.add('open');
-    });
-  }
   const voteGenderNoticeBtn = document.getElementById('vote-gender-notice');
   if (voteGenderNoticeBtn) {
     voteGenderNoticeBtn.addEventListener('click', function () {
